@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <title>App Santé </title>
+
+  <!-- Icons (Font Awesome) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-..." crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="styles.css" />
+
+  <!-- Chart.js (CDN) -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+
+
+
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <i class="fa-solid fa-heart-pulse"></i>
+      <span>App Santé</span>
+    </div>
+
+    <nav class="nav">
+       <a class="nav-link" href="modal.html"><i class="fa-solid fa-chalkboard"></i></a></a>
+     
+      
+  <button id="themeToggle" class="theme-btn">
+    <i id="themeIcon" class="fas fa-moon"></i>
+</button>
+
+    </nav>
+  </header>
+
+  <main>
+    <!-- DASHBOARD PAGE -->
+    <section id="dashboard" class="page active">
+      <div class="controls">
+        <div class="control-row">
+          <label>Poids (kg)</label>
+          <input id="weight" type="number" min="30" max="200" value="70" />
+        </div>
+        <div class="control-row">
+          <label>Age</label>
+          <input id="age" type="number" min="10" max="120" value="30" />
+        </div>
+     
+
+        <div class="buttons">
+          <button id="startBtn" class="btn primary"><i class="fa-solid fa-play"></i> Démarrer</button>
+          <button id="pauseBtn" class="btn" disabled><i class="fa-solid fa-pause"></i> Pause</button>
+          <button id="stopBtn" class="btn danger" disabled><i class="fa-solid fa-stop"></i> Stop</button>
+        </div>
+      </div>
+<div class="card stat">
+  <div class="stat-title">Oxygène (O₂)</div>
+  <div class="stat-value" id="oxygenValue">-- %</div>
+  <div class="stat-meta" id="oxygenMeta">min: -- | max: -- | avg: --</div>
+</div>
+
+
+        <div class="card stat">
+          <div class="stat-title">BPM (Pouls)</div>
+          <div class="stat-value" id="bpmValue">-- bpm</div>
+          <div class="stat-meta" id="bpmMeta">min: -- | max: -- | avg: --</div>
+        </div>
+
+        <div class="card stat">
+          <div class="stat-title">Calories (estimées)</div>
+          <div class="stat-value" id="calValue">-- kcal</div>
+          <div class="stat-meta" id="calMeta">Total: -- kcal</div>
+        </div>
+      </div>
+
+      <section class="charts">
+        <div class="chart-card">
+  <h3>Oxygène (O₂)</h3>
+  <canvas id="oxygenChart"></canvas>
+</div>
+
+
+        <div class="chart-card">
+          <h3>BPM</h3>
+          <canvas id="bpmChart"></canvas>
+        </div>
+
+        <div class="chart-card fullwidth">
+          <h3>Calories cumulées (kcal)</h3>
+          <canvas id="calChart"></canvas>
+        </div>
+      </section>
+  </main>
+  <footer class="footer">
+    <div>© <span id="year"></span> device Santé — english project</div>
+
+  </footer>
+
+  <!-- Script -->
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,177 @@
+:root{
+  --bg:#f6f8fb;
+  --card:#ffffff;
+  --muted:#6b7280;
+  --accent:#0ea5a4;
+  --danger:#ef4444;
+  --glass: rgba(255,255,255,0.65);
+  --shadow: 0 6px 18px rgba(20,30,50,0.08);
+  --radius:12px;
+  --font: "Inter", "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:var(--font);
+  background:linear-gradient(180deg,#eef2f7 0%,var(--bg) 100%);
+  color:#0f172a;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+}
+
+/* Topbar */
+.topbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+  padding:12px 20px;
+  background:rgba(255,255,255,0.9);
+  box-shadow:var(--shadow);
+  position:sticky;
+  top:0;
+  z-index:40;
+  backdrop-filter: blur(6px);
+}
+.brand{display:flex;gap:10px;align-items:center;font-weight:700}
+.brand i{color:var(--accent); font-size:18px}
+.nav{display:flex;gap:12px;align-items:center}
+.nav-link{color:var(--muted); text-decoration:none; padding:8px 10px; border-radius:8px}
+
+.nav-link.active{
+  background:rgba(14,165,164,0.12);
+  color:var(--accent);
+  font-weight:600}
+.btn{border:0;padding:8px 12px;border-radius:8px;cursor:pointer;background: traa; color:white}
+.btn.small{padding:6px 10px;font-size:14px}
+.btn.primary{background:var(--accent); color:white}
+.btn.danger{background:var(--danger); color:white}
+#pauseBtn{
+  background:var(--muted);
+  color:rgb(172, 170, 170);
+}
+
+/* Layout */
+main{padding:20px; max-width:1200px;margin:18px auto}
+.controls{
+  display:flex;
+  gap:18px;
+  align-items:center;
+  margin-bottom:18px;
+  flex-wrap:wrap;
+}
+.control-row{display:flex;gap:8px;flex-direction:column;min-width:140px}
+.control-row input, .control-row select{padding:8px;border-radius:8px;border:1px solid #e6e9ef;background:white}
+.buttons{display:flex;gap:8px;align-items:center; color :#ffffff}
+
+/* Cards */
+.cards-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:14px;
+  margin-bottom:18px;
+}
+.card{
+  background:var(--card);
+  padding:14px;
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+}
+.stat{display:flex;flex-direction:column;gap:6px}
+.stat-title{font-size:14px;color:var(--muted)}
+.stat-value{font-size:24px;font-weight:700}
+.stat-meta{font-size:13px;color:var(--muted)}
+
+/* Charts */
+.charts{display:grid;grid-template-columns:1fr 1fr; gap:14px}
+.chart-card{padding:12px;background:var(--card);border-radius:12px;box-shadow:var(--shadow)}
+.chart-card.fullwidth{grid-column:1 / -1}
+canvas{width:100%!important;height:220px!important}
+
+/* Manual inputs */
+.manual-input{margin-top:14px;padding:12px;border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,0.6),rgba(250,250,250,0.6));box-shadow:var(--shadow)}
+.manual-input h4{margin:0 0 8px 0}
+
+/* Definitions page */
+.card.wide{padding:18px}
+textarea#definitionsEditor{
+  width:100%;padding:12px;border-radius:8px;border:1px solid #e6e9ef;font-family:inherit;margin-top:8px;resize:vertical
+}
+.actions{display:flex;gap:8px;margin-top:10px}
+.hint{color:var(--muted);font-size:13px;margin-top:8px}
+
+/* Footer */
+.footer{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 20px;margin-top:18px;color:var(--muted);font-size:13px}
+
+/* Responsive */
+@media (max-width:900px){
+  .charts{grid-template-columns:1fr}
+  .controls{gap:10px}
+}
+
+/* Dark mode */
+body.dark{
+  --bg:#071022;
+  --card:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  color:#e6eef6;
+  background:linear-gradient(180deg,#031024 0%,#071022 100%);
+}
+body.dark .topbar{background:rgba(6,10,18,0.6)}
+body.dark .nav-link{color:#9fb8bf}
+body.dark .nav-link.active{background:rgba(14,165,164,0.14); color:var(--accent)}
+
+
+
+
+@keyframes popup {
+    from { transform: scale(0.7); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+.close {
+    float: right;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+
+
+    
+/* --- Bouton Mode Clair / Sombre --- */
+.theme-btn {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--glass);
+    backdrop-filter: blur(6px);
+    box-shadow: var(--shadow);
+
+    transition: 0.25s ease;
+}
+
+.theme-btn i {
+    font-size: 18px;
+    color: var(--accent);
+    transition: 0.25s ease;
+}
+
+.theme-btn:hover {
+    transform: scale(1.08);
+}
+
+/* Version dark */
+body.dark .theme-btn {
+    background: rgba(255,255,255,0.08);
+}
+
+body.dark .theme-btn i {
+    color: #00e7ff;
+}

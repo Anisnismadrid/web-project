@@ -1,0 +1,250 @@
+:root{
+  --bg:#f6f8fb;
+  --card:#ffffff;
+  --muted:#6b7280;
+  --accent:#0ea5a4;
+  --danger:#ef4444;
+  --glass: rgba(255,255,255,0.65);
+  --shadow: 0 6px 18px rgba(20,30,50,0.08);
+  --radius:12px;
+  --font: "Inter", "Segoe UI", Roboto, Arial, sans-serif;
+}
+
+body{
+  margin:0;
+  font-family:var(--font);
+  background:linear-gradient(180deg,#eef2f7 0%,var(--bg) 100%);
+  color:#0f172a;
+}
+
+/* -------------------------------
+   TOPBAR
+----------------------------------*/
+.topbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:12px 20px;
+  background:rgba(255,255,255,0.9);
+  box-shadow:var(--shadow);
+  position:sticky;
+  top:0;
+  z-index:40;
+  backdrop-filter: blur(6px);
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-weight:700;
+}
+
+.brand i{
+  color:var(--accent);
+  font-size:18px;
+}
+
+.nav{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.nav-link{
+  text-decoration:none;
+  color:var(--muted);
+  padding:8px 10px;
+  border-radius:8px;
+  transition:.2s ease;
+}
+
+.nav-link.active{
+  background:rgba(14,165,164,0.12);
+  color:var(--accent);
+  font-weight:600;
+}
+
+.nav-link:hover{
+  color:var(--accent);
+}
+
+/* -------------------------------
+   BOUTON MODE SOMBRE
+----------------------------------*/
+.theme-btn{
+  width:40px;
+  height:40px;
+  border:none;
+  border-radius:50%;
+  background:var(--glass);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:var(--shadow);
+  cursor:pointer;
+  transition:.25s;
+}
+
+.theme-btn i{
+  font-size:18px;
+  color:var(--accent);
+}
+
+.theme-btn:hover{
+  transform:scale(1.1);
+}
+
+/* -------------------------------
+   Version sombre
+----------------------------------*/
+body.dark{
+  --bg:#071022;
+  --card:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.015));
+  background:linear-gradient(180deg,#031024 0%,#071022 100%);
+  color:#dce3ec;
+}
+
+body.dark .topbar{
+  background:rgba(10,15,25,0.65);
+}
+
+body.dark .nav-link{
+  color:#9fb8bf;
+}
+
+body.dark .nav-link.active{
+  background:rgba(14,165,164,0.20);
+}
+
+body.dark .theme-btn{
+  background:rgba(255,255,255,0.08);
+}
+
+body.dark .theme-btn i{
+  color:#00e7ff;
+}
+
+/* -------------------------------
+   SLIDER SIMPLE (agrandi)
+----------------------------------*/
+.slider {
+    width: 90%;
+    max-width: 800px;   /* plus large */
+    height: 450px;      /* plus haut */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    margin: 20px auto;
+}
+
+.slider img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 12px;
+    cursor: pointer;
+}
+
+.prev, .next {
+    
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 28px;
+    color: var(--accent);
+    cursor: pointer;
+    user-select: none;
+}
+
+.prev { left: 5px; }
+.next { right: 5px; }
+
+/* Responsive mobile */
+@media(max-width: 600px){
+    .slider {
+        max-width: 90%;
+        height: 200px;
+    }
+    .prev, .next {
+        font-size: 24px;
+    }
+}
+
+/* -------------------------------
+   MODAL
+----------------------------------*/
+.modal {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 80%;
+    max-width: 600px;
+    max-height: 80%;
+    background: rgba(0,0,0,0.8);
+    border-radius: 30px;
+    padding: 15px;
+    box-sizing: border-box;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+.modal-wrapper {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    max-width: 100%;
+    max-height: 90vh;
+    border-radius: 15px;
+}
+
+.close {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    color: rgb(0, 0, 0);
+    font-size: 30px;
+    font-weight: bold;
+    cursor: pointer;
+}
+/* Stickers fixes */
+.sticker {
+    position: fixed;
+    width: 60px;        /* taille du sticker */
+    z-index: 50;        /* au-dessus du contenu */
+    pointer-events: none; /* pour ne pas bloquer les clics */
+}
+
+/* Stickers sur le côté gauche et droit */
+.fixed-left {
+    top: 20%;
+    left: 10px;
+}
+
+.fixed-right {
+    top: 40%;
+    right: 10px;
+}
+
+/* Responsive pour mobile */
+@media(max-width: 600px){
+    .sticker { width: 40px; }
+    .fixed-left { top: 15%; left: 5px; }
+    .fixed-right { top: 35%; right: 5px; }
+}
+/* Nouveaux stickers */
+.sticker-left-2 { top: 60%; left: 10px; }
+.sticker-right-2 { top: 20%; right: 10px; }
+
+@media(max-width: 600px){
+    .sticker-left-2 { top: 50%; left: 5px; }
+    .sticker-right-2 { top: 15%; right: 5px; }
+}

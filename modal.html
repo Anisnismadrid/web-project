@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Présentation</title>
+<link rel="stylesheet" href="style2.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+/* -------------------------------
+   STICKERS
+----------------------------------*/
+.sticker {
+    position: fixed;
+    width: 60px;
+    z-index: 50;
+    pointer-events: none; /* clic passe à travers */
+    animation: floatUp 6s linear infinite;
+}
+
+.sticker1 { bottom: 0; left: 10%; animation-delay: 0s; }
+.sticker2 { bottom: 0; left: 70%; animation-delay: 2s; }
+.sticker3 { bottom: 0; left: 40%; animation-delay: 4s; }
+
+@keyframes floatUp {
+    0% { transform: translateY(100%); opacity: 0; }
+    20% { opacity: 1; }
+    100% { transform: translateY(-150%) ; opacity: 0; }
+}
+
+/* Responsive stickers */
+@media(max-width: 600px){
+    .sticker { width: 40px; }
+}
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">
+    <div class="brand">
+        <i class="fa-solid fa-heart-pulse"></i>  
+        Présentation
+    </div>
+
+    <div class="nav">
+        <a href="index.html" class="nav-link"><i class="fa-solid fa-house"></i></a>
+        <button id="themeToggle" class="theme-btn">
+            <i class="fa-solid fa-moon"></i>
+        </button>
+    </div>
+</div>
+
+<main>
+    <!-- Contenu principal -->
+</main>
+
+<!-- Slider simple -->
+<div class="slider">
+    <span class="prev"><i class="fa-solid fa-chevron-left"></i></span>
+    <img id="currentSlide" src="5881802788566666144.jpg" alt="Image Slider">
+    <span class="next"><i class="fa-solid fa-chevron-right"></i></span>
+</div>
+
+<!-- Modal image -->
+<div id="imgModal" class="modal">
+    <span class="close">&times;</span>
+    <div class="modal-wrapper">
+        <img class="modal-content" id="imgModalContent">
+    </div>
+</div>
+<!-- Stickers fixes -->
+<img src="3978934.png" class="sticker fixed-left" alt="sticker1">
+<img src="3978934.png" class="sticker fixed-right" alt="sticker2">
+<!-- Nouveaux stickers -->
+<img src="images.png" class="sticker sticker-left-1" alt="sticker gauche 1">
+<img src="images.png" class="sticker sticker-right-2" alt="sticker droit 2">
+
+
+
+
+
+
+<script>
+/* -------------------------------
+   Mode clair / sombre
+----------------------------------*/
+const btn = document.getElementById("themeToggle");
+const icon = btn.querySelector("i");
+function updateIcon() {
+    if(document.body.classList.contains("dark")){
+        icon.classList.remove("fa-moon");
+        icon.classList.add("fa-sun");
+    } else {
+        icon.classList.remove("fa-sun");
+        icon.classList.add("fa-moon");
+    }
+}
+btn.addEventListener("click", () => {
+    document.body.classList.toggle("dark");
+    updateIcon();
+});
+updateIcon();
+
+/* -------------------------------
+   Slider simple avec prev/next
+----------------------------------*/
+const images = [
+    "5881802788566666144.jpg",
+    "5881802788566666145.jpg",
+    "5881802788566666141.jpg",
+    "5881802788566666142.jpg",
+    "5881802788566666143.jpg",
+    "5881802788566666137.jpg",
+    "5881802788566666140.jpg",
+    "5881802788566666139.jpg",
+    "5881802788566666138.jpg",
+    "5881802788566666147.jpg",
+    "5881802788566666148.jpg",
+    "5881802788566666146.jpg"
+];
+
+let currentIndex = 0;
+const currentSlide = document.getElementById("currentSlide");
+
+function showSlide(index){
+    currentSlide.src = images[index];
+}
+
+document.querySelector(".prev").addEventListener("click", () => {
+    currentIndex = (currentIndex - 1 + images.length) % images.length;
+    showSlide(currentIndex);
+});
+document.querySelector(".next").addEventListener("click", () => {
+    currentIndex = (currentIndex + 1) % images.length;
+    showSlide(currentIndex);
+});
+
+/* -------------------------------
+   Modal images
+----------------------------------*/
+const modal = document.getElementById("imgModal");
+const modalImg = document.getElementById("imgModalContent");
+const closeBtn = modal.querySelector(".close");
+
+currentSlide.addEventListener("click", () => {
+    modal.style.display = "flex";
+    modalImg.src = images[currentIndex];
+    document.body.style.overflow = "hidden";
+});
+
+closeBtn.addEventListener("click", () => {
+    modal.style.display = "none";
+    document.body.style.overflow = "auto";
+});
+
+modal.addEventListener("click", e => {
+    if(e.target === modal){
+        modal.style.display = "none";
+        document.body.style.overflow = "auto";
+    }
+});
+</script>
+</body>
+</html>
